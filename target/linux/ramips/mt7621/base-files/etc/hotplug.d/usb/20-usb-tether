@@ -1,0 +1,20 @@
+#!/bin/sh
+# 当 USB 网卡插入时，自动把 WAN 上行切到 usb0/usb1...
+[ "$ACTION" = "add" ] || exit 0
+
+# 后台等待内核加载 cdc_ether/rndis 并生成 usbX 接口
+(
+	sleep 3
+	for dev in /sys/class/net/usb*; do
+		[ -e "$dev" ] || continue
+		iface="${dev##*/}"
+		cur="$(uci -q get network.wan.device)"
+		if [ "$cur" != "$iface" ]; then
+			logger -t usb-tether "switch wan to $iface"
+			uci set network.wan.device="$iface"
+			uci commit network
+			ifup wan
+		fi
+		break
+	done
+) &
