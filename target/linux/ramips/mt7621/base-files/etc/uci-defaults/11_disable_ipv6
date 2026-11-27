@@ -1,0 +1,14 @@
+# 禁用 IPv6（本版本 IPV6 编译层为 def_bool y 无法关闭，故运行时禁）
+uci -q delete network.wan6
+uci commit network
+
+printf '%s\n' \
+	'net.ipv6.conf.all.disable_ipv6=1' \
+	'net.ipv6.conf.default.disable_ipv6=1' \
+	'net.ipv6.conf.lo.disable_ipv6=1' \
+	>> /etc/sysctl.conf
+
+sysctl -w net.ipv6.conf.all.disable_ipv6=1 >/dev/null 2>&1
+sysctl -w net.ipv6.conf.default.disable_ipv6=1 >/dev/null 2>&1
+
+exit 0

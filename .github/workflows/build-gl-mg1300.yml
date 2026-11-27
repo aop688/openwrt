@@ -69,7 +69,6 @@ jobs:
           CONFIG_TARGET_ramips_mt7621_DEVICE_glinet_gl-mg1300=y
           CONFIG_PACKAGE_luci=y
           CONFIG_TARGET_ROOTFS_INITRAMFS=y
-          # CONFIG_IPV6 is not set
           EOF
           make defconfig
 
