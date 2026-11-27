@@ -7,6 +7,7 @@ board_config_update
 case "$(board_name)" in
 glinet,gl-mg1300)
 	ucidef_set_wireless all "mg1300" "psk2" "changme123"
+	ucidef_set_country "CN"
 	;;
 esac
 
