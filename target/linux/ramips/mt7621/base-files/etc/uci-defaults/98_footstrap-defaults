@@ -1,0 +1,35 @@
+#!/bin/sh
+# Footstrap 默认外观：按 rt2 上调整好的值固化到固件。
+# 主题包自带的 30_luci-theme-footstrap 负责注册，这里只写外观参数。
+
+[ -e /etc/config/luci ] || exit 0
+[ -d /www/luci-static/footstrap ] || exit 0
+
+uci -q batch <<'EOF'
+set footstrap.settings=footstrap
+set footstrap.settings.layout='sidebar'
+set footstrap.settings.darkmode='auto'
+set footstrap.settings.palette='footstrap'
+set footstrap.settings.wallpaper='off'
+set footstrap.settings.tint='0'
+set footstrap.settings.accent='0'
+set footstrap.settings.good='0'
+set footstrap.settings.warn='0'
+set footstrap.settings.danger='0'
+set footstrap.settings.card='0'
+set footstrap.settings.control='0'
+set footstrap.settings.bar='0'
+set footstrap.settings.line='0'
+set footstrap.settings.rounding='12'
+set footstrap.settings.autocollapse='on'
+set footstrap.settings.tint_strength='100'
+set footstrap.settings.density='compact'
+set footstrap.settings.photo_dim='74'
+set footstrap.settings.pattern_size='440'
+set footstrap.settings.pattern_strength='20'
+set footstrap.settings.pattern_ink='theme'
+set footstrap.settings.content_width='1280'
+commit footstrap
+EOF
+
+exit 0
