@@ -1562,7 +1562,7 @@ define Device/glinet_gl-mg1300
   $(Device/nand)
   DEVICE_VENDOR := GL.iNet
   DEVICE_MODEL := GL-MG1300
-  DEVICE_PACKAGES := kmod-mt7615-firmware kmod-usb3 kmod-usb-net-cdc-ether kmod-usb-net-rndis kmod-zram zram-swap luci-theme-footstrap -odhcpd-ipv6only -odhcp6c -uboot-envtools
+  DEVICE_PACKAGES := kmod-mt7615-firmware kmod-usb3 kmod-usb-net-cdc-ether kmod-usb-net-rndis kmod-zram zram-swap luci-theme-footstrap kmod-nft-tproxy -odhcpd-ipv6only -odhcp6c -uboot-envtools
   IMAGE_SIZE := 129024k
   KERNEL_IN_UBI := 1
 endef
