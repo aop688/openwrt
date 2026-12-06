@@ -1,0 +1,13 @@
+#!/bin/sh
+# 确保 Footstrap 作为默认主题。
+# 主题包自带的 30_luci-theme-footstrap 会先注册并设置，
+# 这里放在 99 做兜底（保留配置升级、脚本执行顺序变化时也生效）。
+[ -e /etc/config/luci ] || exit 0
+# 主题没装就什么都别动，否则 mediaurlbase 指向不存在的目录会导致 LuCI 白屏
+[ -d /www/luci-static/footstrap ] || exit 0
+
+uci set luci.themes.Footstrap='/luci-static/footstrap'
+uci set luci.main.mediaurlbase='/luci-static/footstrap'
+uci commit luci
+
+exit 0
